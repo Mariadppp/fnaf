@@ -14,13 +14,13 @@ document.addEventListener('DOMContentLoaded', () => {
             console.log('TEST')
             playTriggerSound()
         }
+        setTimeout(() => {
+            isLinked = false
+            leftHand.style.transition = ".2s ease-out"
+            leftHand.style.left = "0px"
+            leftHand.style.transition = "none"
+        }, 3700)
     }
-    setTimeout(() => {
-        isLinked = false
-        leftHand.style.transition = ".2s ease-out"
-        leftHand.style.left = "0px"
-        leftHand.style.transition = "none"
-    }, 3700)
     function linkedToParent() {
         let shouldBeLinked = leftHand.getBoundingClientRect().right > rightHand.getBoundingClientRect().left
         if (shouldBeLinked) {
